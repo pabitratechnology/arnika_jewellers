@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Arnika Fine Jewellery",
+    "slug": "arnika-fine-jewellery",
+    "version": "1.0.0",
+    "scheme": "arnika",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#092522",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.arnika.jewellery"
+    },
+    "android": {
+      "package": "com.arnika.jewellery",
+      "adaptiveIcon": {
+        "backgroundColor": "#092522"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-notifications"
+    ]
+  }
+}
