@@ -5,6 +5,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { CartDrawer } from './components/layout/CartDrawer';
+import { FloatingActionDock } from './components/layout/FloatingActionDock';
 import { AmbientFloralBackdrop } from './components/ui/AmbientFloralBackdrop';
 import { ProtectedRoute } from './routes/ProtectedRoute';
 import { useCartStore } from './store/useCartStore';
@@ -44,12 +45,13 @@ function StorefrontLayout() {
     <div className="min-h-screen flex flex-col relative">
       <AmbientFloralBackdrop />
       <Header />
-      <main className="flex-1 relative z-10">
+      <main className="flex-1 relative z-10 pt-[96px] sm:pt-[112px]">
         <Suspense fallback={<PageLoader />}>
           <Outlet />
         </Suspense>
       </main>
       <Footer />
+      <FloatingActionDock />
       <CartDrawer />
     </div>
   );

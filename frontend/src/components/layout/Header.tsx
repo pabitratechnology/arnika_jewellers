@@ -142,8 +142,16 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeMega, setActiveMega] = useState<MegaKey>(null);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [query, setQuery] = useState('');
   const [suggestions, setSuggestions] = useState<Array<{ id: string; name: string; slug: string; sku: string; sellingPrice: number; mainImageUrl: string; purity: string }>>([]);
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 12);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const t = setTimeout(async () => {
@@ -174,7 +182,7 @@ export function Header() {
 
   return (
     <header
-      className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#0B4A44]/10"
+      className={`fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#0B4A44]/10 transition-shadow duration-300 ${isScrolled ? 'shadow-[0_6px_24px_rgba(11,74,68,0.1)]' : ''}`}
       onMouseLeave={() => setActiveMega(null)}
     >
       {/* Top Announcement Bar */}
