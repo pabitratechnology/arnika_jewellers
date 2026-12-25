@@ -140,6 +140,7 @@ export function Header() {
   const user = useAuthStore((s) => s.user);
   const { cart, wishlistIds, setCartOpen } = useCartStore();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileExpanded, setMobileExpanded] = useState<MegaKey>('all');
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeMega, setActiveMega] = useState<MegaKey>(null);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -395,13 +396,74 @@ export function Header() {
                 <img src="/arnika-logo.png" alt="Arnika" className="h-9 w-auto" />
                 <button onClick={() => setMobileOpen(false)} aria-label="Close Menu"><X className="w-6 h-6 text-[#0B4A44]" /></button>
               </div>
-              <div className="mt-6 flex flex-col gap-3.5">
+              <div className="mt-5 flex flex-col gap-1">
+                {([
+                  { key: 'all' as const, label: 'All Jewellery', to: '/shop' },
+                  { key: 'gold' as const, label: 'Gold', to: '/shop?metal=Gold' },
+                  { key: 'diamond' as const, label: 'Diamond', to: '/shop?collection=lumina-everyday' },
+                  { key: 'silver' as const, label: 'Silver', to: '/shop?metal=Silver' },
+                  { key: 'collections' as const, label: 'Collections', to: '/collections' },
+                ]).map((section) => {
+                  const isOpen = mobileExpanded === section.key;
+                  const menuData = MEGA_MENUS[section.key];
+                  return (
+                    <div key={section.key} className="border-b border-[#E8E7DF]">
+                      <div className="flex items-center justify-between py-2.5">
+                        <Link
+                          to={section.to}
+                          onClick={() => setMobileOpen(false)}
+                          className="text-sm uppercase tracking-[0.14em] text-[#0B4A44] font-medium"
+                        >
+                          {section.label}
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => setMobileExpanded(isOpen ? null : section.key)}
+                          className="p-1.5 text-[#0B4A44]"
+                          aria-label={`Toggle ${section.label}`}
+                        >
+                          <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+                        </button>
+                      </div>
+                      {isOpen && (
+                        <div className="pb-3 pl-3 space-y-3 text-xs">
+                          <div>
+                            <p className="text-[10px] uppercase tracking-[0.16em] text-[#B98E4C] font-semibold mb-1.5">By Category</p>
+                            <div className="grid grid-cols-2 gap-1.5">
+                              {menuData.categories.map((c) => (
+                                <Link key={c.label} to={c.to} onClick={() => setMobileOpen(false)} className="py-1 text-[#3C3C3C] hover:text-[#0B4A44]">
+                                  {c.label}
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                          <div>
+                            <p className="text-[10px] uppercase tracking-[0.16em] text-[#B98E4C] font-semibold mb-1.5">By Price</p>
+                            <div className="flex flex-wrap gap-1.5">
+                              {menuData.prices.map((p) => (
+                                <Link key={p.label} to={p.to} onClick={() => setMobileOpen(false)} className="px-2 py-1 bg-white border border-[#E8E7DF] text-[11px] text-[#3C3C3C]">
+                                  {p.label}
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                          <div>
+                            <p className="text-[10px] uppercase tracking-[0.16em] text-[#B98E4C] font-semibold mb-1.5">By Occasion</p>
+                            <div className="flex flex-wrap gap-2">
+                              {menuData.occasions.map((o) => (
+                                <Link key={o.label} to={o.to} onClick={() => setMobileOpen(false)} className="text-[#0B4A44] underline text-[11px]">
+                                  {o.label}
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+
                 {[
-                  { label: 'All Jewellery', to: '/shop' },
-                  { label: 'Collections', to: '/collections' },
-                  { label: 'Gold Jewellery', to: '/shop?metal=Gold' },
-                  { label: 'Diamond Jewellery', to: '/shop?collection=lumina-everyday' },
-                  { label: 'Bridal Trousseau', to: '/shop?collection=aurelia-bridal' },
                   { label: '90-Year Heritage', to: '/heritage' },
                   { label: 'About Arnika', to: '/about' },
                   { label: 'Visit Store', to: '/visit' },
@@ -411,12 +473,12 @@ export function Header() {
                     key={item.label}
                     to={item.to}
                     onClick={() => setMobileOpen(false)}
-                    className="text-sm uppercase tracking-[0.14em] py-2 border-b border-[#E8E7DF] text-[#3C3C3C] hover:text-[#0B4A44]"
+                    className="text-sm uppercase tracking-[0.14em] py-2.5 border-b border-[#E8E7DF] text-[#3C3C3C] hover:text-[#0B4A44]"
                   >
                     {item.label}
                   </Link>
                 ))}
-                <a href="tel:+917008318008" className="flex items-center gap-2 text-xs text-[#0B4A44] pt-2 font-medium">
+                <a href="tel:+917008318008" className="flex items-center gap-2 text-xs text-[#0B4A44] pt-3 font-medium">
                   <Phone className="w-4 h-4 text-[#B98E4C]" /> 070083 18008
                 </a>
               </div>
