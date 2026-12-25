@@ -181,8 +181,9 @@ export function Header() {
   const currentMega = activeMega ? MEGA_MENUS[activeMega] : null;
 
   return (
+    <>
     <header
-      className={`fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#0B4A44]/10 transition-shadow duration-300 ${isScrolled ? 'shadow-[0_6px_24px_rgba(11,74,68,0.1)]' : ''}`}
+      className={`fixed top-0 inset-x-0 z-50 bg-white border-b border-[#0B4A44]/10 transition-shadow duration-300 ${isScrolled ? 'shadow-[0_6px_24px_rgba(11,74,68,0.1)]' : ''}`}
       onMouseLeave={() => setActiveMega(null)}
     >
       {/* Top Announcement Bar */}
@@ -370,27 +371,31 @@ export function Header() {
           </motion.div>
         )}
       </AnimatePresence>
+    </header>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer (Rendered outside <header> so fixed inset-0 covers full screen) */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/50 lg:hidden"
+            onClick={() => setMobileOpen(false)}
+            className="fixed inset-0 z-[60] bg-black/60 lg:hidden flex"
           >
             <motion.div
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
-              className="w-80 h-full bg-[#FBF8F2] p-6 overflow-y-auto"
+              transition={{ type: 'tween', duration: 0.25 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-80 max-w-[85vw] h-full bg-[#FBF8F2] p-6 overflow-y-auto shadow-2xl"
             >
               <div className="flex items-center justify-between pb-4 border-b border-[#E8E7DF]">
                 <img src="/arnika-logo.png" alt="Arnika" className="h-9 w-auto" />
-                <button onClick={() => setMobileOpen(false)}><X className="w-6 h-6 text-[#0B4A44]" /></button>
+                <button onClick={() => setMobileOpen(false)} aria-label="Close Menu"><X className="w-6 h-6 text-[#0B4A44]" /></button>
               </div>
-              <div className="mt-6 flex flex-col gap-4">
+              <div className="mt-6 flex flex-col gap-3.5">
                 {[
                   { label: 'All Jewellery', to: '/shop' },
                   { label: 'Collections', to: '/collections' },
@@ -400,17 +405,18 @@ export function Header() {
                   { label: '90-Year Heritage', to: '/heritage' },
                   { label: 'About Arnika', to: '/about' },
                   { label: 'Visit Store', to: '/visit' },
+                  { label: user ? 'My Account / Portal' : 'Sign In / Register', to: user ? dashboardPath : '/login' },
                 ].map((item) => (
                   <Link
                     key={item.label}
                     to={item.to}
                     onClick={() => setMobileOpen(false)}
-                    className="text-sm uppercase tracking-[0.15em] py-1.5 border-b border-[#E8E7DF] text-[#3C3C3C] hover:text-[#0B4A44]"
+                    className="text-sm uppercase tracking-[0.14em] py-2 border-b border-[#E8E7DF] text-[#3C3C3C] hover:text-[#0B4A44]"
                   >
                     {item.label}
                   </Link>
                 ))}
-                <a href="tel:+917008318008" className="flex items-center gap-2 text-xs text-[#0B4A44] pt-2">
+                <a href="tel:+917008318008" className="flex items-center gap-2 text-xs text-[#0B4A44] pt-2 font-medium">
                   <Phone className="w-4 h-4 text-[#B98E4C]" /> 070083 18008
                 </a>
               </div>
@@ -418,6 +424,6 @@ export function Header() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
