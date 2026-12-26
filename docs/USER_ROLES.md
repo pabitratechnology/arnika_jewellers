@@ -6,7 +6,7 @@
 | :--- | :--- | :--- | :--- |
 | Super Admin | `superadmin@arnika-demo.com` | `SuperAdmin@2026` | `/admin` |
 | Admin | `admin@arnika-demo.com` | `Admin@2026` | `/admin` |
-| Store Manager | `manager@arnika-demo.com` | `Manager@2026` | `/manager` |
+| Store Manager | `boutique.head@example.com` | Set via `DEMO_MANAGER_PASSWORD` | `/manager` |
 | Employee | `employee@arnika-demo.com` | `Employee@2026` | `/employee` |
 | Warehouse Manager | `warehouse@arnika-demo.com` | `Warehouse@2026` | `/warehouse` |
 | Delivery Partner | `delivery@arnika-demo.com` | `Delivery@2026` | `/delivery` |

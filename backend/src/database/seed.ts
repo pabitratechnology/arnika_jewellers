@@ -91,7 +91,7 @@ export async function seedDatabase() {
   const demoUsers = [
     { id: uuid(), fullName: 'Aarav Mehta', email: 'superadmin@arnika-demo.com', phone: '+919800000001', passwordHash: pwHash('SuperAdmin@2026'), role: 'super_admin' },
     { id: uuid(), fullName: 'Nandini Kapoor', email: 'admin@arnika-demo.com', phone: '+919800000002', passwordHash: pwHash('Admin@2026'), role: 'admin' },
-    { id: uuid(), fullName: 'Rohan Malhotra', email: 'manager@arnika-demo.com', phone: '+919800000003', passwordHash: pwHash('Manager@2026'), role: 'store_manager' },
+    { id: uuid(), fullName: 'Rohan Malhotra', email: 'boutique.head@example.com', phone: '+919800000003', passwordHash: pwHash(process.env.DEMO_MANAGER_PASSWORD || 'Manager@2026'), role: 'store_manager' },
     { id: uuid(), fullName: 'Priya Nair', email: 'employee@arnika-demo.com', phone: '+919800000004', passwordHash: pwHash('Employee@2026'), role: 'employee' },
     { id: uuid(), fullName: 'Vikram Singhania', email: 'warehouse@arnika-demo.com', phone: '+919800000005', passwordHash: pwHash('Warehouse@2026'), role: 'warehouse_manager' },
     { id: uuid(), fullName: 'Karan Verma', email: 'delivery@arnika-demo.com', phone: '+919800000006', passwordHash: pwHash('Delivery@2026'), role: 'delivery' },

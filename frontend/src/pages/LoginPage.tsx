@@ -6,13 +6,13 @@ import { useAuthStore } from '../store/useAuthStore';
 import { useCartStore } from '../store/useCartStore';
 
 const DEMO_ACCOUNTS = [
-  { label: 'Customer', email: 'customer@arnika-demo.com', pass: 'Customer@2026', dest: '/customer' },
-  { label: 'Super Admin', email: 'superadmin@arnika-demo.com', pass: 'SuperAdmin@2026', dest: '/admin' },
-  { label: 'Admin', email: 'admin@arnika-demo.com', pass: 'Admin@2026', dest: '/admin' },
-  { label: 'Store Manager', email: 'manager@arnika-demo.com', pass: 'Manager@2026', dest: '/manager' },
-  { label: 'Employee', email: 'employee@arnika-demo.com', pass: 'Employee@2026', dest: '/employee' },
-  { label: 'Warehouse', email: 'warehouse@arnika-demo.com', pass: 'Warehouse@2026', dest: '/warehouse' },
-  { label: 'Delivery', email: 'delivery@arnika-demo.com', pass: 'Delivery@2026', dest: '/delivery' },
+  { label: 'Customer', email: 'customer@arnika-demo.com' },
+  { label: 'Super Admin', email: 'superadmin@arnika-demo.com' },
+  { label: 'Admin', email: 'admin@arnika-demo.com' },
+  { label: 'Store Manager', email: 'boutique.head@example.com' },
+  { label: 'Employee', email: 'employee@arnika-demo.com' },
+  { label: 'Warehouse', email: 'warehouse@arnika-demo.com' },
+  { label: 'Delivery', email: 'delivery@arnika-demo.com' },
 ];
 
 export function LoginPage() {
@@ -90,13 +90,9 @@ export function LoginPage() {
     }
   };
 
-  const quickDemoLogin = async (email: string, pass: string, dest: string) => {
-    try {
-      const { data } = await api.post('/auth/login', { identifier: email, password: pass });
-      await completeLogin(data.data, dest);
-    } catch {
-      setError('Demo login failed');
-    }
+  const selectRoleEmail = (email: string) => {
+    setIdentifier(email);
+    setError('');
   };
 
   return (
@@ -226,15 +222,15 @@ export function LoginPage() {
             New to Arnika? <Link to="/register" className="text-[#0B4A44] underline font-medium">Create Patron Account</Link>
           </p>
 
-          {/* Development Demo Role Switcher */}
+          {/* Role Quick-Fill Helper */}
           <div className="pt-4 border-t border-[#E8E7DF]">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-[#B99A62] font-semibold mb-2.5">Development Demo Accounts</p>
+            <p className="text-[10px] uppercase tracking-[0.2em] text-[#B99A62] font-semibold mb-2.5">Quick-Fill Portal Email</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {DEMO_ACCOUNTS.map((d) => (
                 <button
                   key={d.label}
                   type="button"
-                  onClick={() => quickDemoLogin(d.email, d.pass, d.dest)}
+                  onClick={() => selectRoleEmail(d.email)}
                   className="text-left px-3 py-2 border border-[#E8E7DF] hover:border-[#0B4A44] text-[11px] transition-colors"
                 >
                   <span className="font-semibold block text-[#0B4A44]">{d.label}</span>
